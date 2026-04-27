@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="DashCamApp.Pages.PausedPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:DashCamApp.ViewModels"
+    Title="Paused"
+    BackgroundColor="#1A1A1A"
+    Shell.BackButtonBehavior="{x:Null}">
+
+    <!-- Prevent back-navigation so user must explicitly resume or exit -->
+    <Shell.BackButtonBehavior>
+        <BackButtonBehavior IsEnabled="False" />
+    </Shell.BackButtonBehavior>
+
+    <VerticalStackLayout
+        VerticalOptions="Center"
+        HorizontalOptions="Center"
+        Spacing="28"
+        Padding="32">
+
+        <!-- Icon / visual indicator -->
+        <Label
+            Text="⏸"
+            FontSize="72"
+            HorizontalOptions="Center"
+            TextColor="#FFD700" />
+
+        <!-- Message -->
+        <Label
+            Text="{Binding PauseMessage}"
+            TextColor="White"
+            FontSize="18"
+            HorizontalOptions="Center"
+            HorizontalTextAlignment="Center" />
+
+        <Label
+            Text="Mount your device on the dashboard and tap Resume to continue recording."
+            TextColor="#AAAAAA"
+            FontSize="14"
+            HorizontalOptions="Center"
+            HorizontalTextAlignment="Center" />
+
+        <!-- Resume button -->
+        <Button
+            Text="▶ Resume Recording"
+            Command="{Binding ResumeRecordingCommand}"
+            BackgroundColor="#00BFFF"
+            TextColor="Black"
+            FontAttributes="Bold"
+            FontSize="16"
+            CornerRadius="10"
+            HeightRequest="52"
+            HorizontalOptions="FillAndExpand" />
+
+        <!-- Exit button -->
+        <Button
+            Text="✕ Exit App"
+            Command="{Binding ExitAppCommand}"
+            BackgroundColor="#444444"
+            TextColor="White"
+            FontSize="15"
+            CornerRadius="10"
+            HeightRequest="48"
+            HorizontalOptions="FillAndExpand" />
+
+    </VerticalStackLayout>
+
+</ContentPage>

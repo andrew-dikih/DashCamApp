@@ -1,0 +1,17 @@
+## Build outputs
+[Bb]in/
+[Oo]bj/
+
+## Visual Studio
+.vs/
+*.user
+*.suo
+
+## NuGet
+*.nupkg
+packages/
+.nuget/
+
+## OS
+.DS_Store
+Thumbs.db

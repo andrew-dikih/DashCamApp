@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456 456">
+  <!-- Camera lens -->
+  <circle cx="228" cy="210" r="90" fill="none" stroke="white" stroke-width="14"/>
+  <circle cx="228" cy="210" r="55" fill="white" opacity="0.4"/>
+  <circle cx="228" cy="210" r="26" fill="white"/>
+  <!-- Recording red dot -->
+  <circle cx="228" cy="348" r="20" fill="white"/>
+</svg>

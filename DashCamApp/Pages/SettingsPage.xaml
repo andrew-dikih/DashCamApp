@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="DashCamApp.Pages.SettingsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:DashCamApp.ViewModels"
+    Title="Settings"
+    BackgroundColor="#1A1A1A">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <!-- ── Recording intervals ─────────────────────────────────── -->
+            <Label Text="Recording Intervals"
+                   TextColor="#AAAAAA"
+                   FontSize="12"
+                   FontAttributes="Bold"
+                   Margin="0,8,0,0" />
+
+            <!-- Pre-event buffer -->
+            <VerticalStackLayout Spacing="4">
+                <Grid ColumnDefinitions="*, Auto">
+                    <Label Grid.Column="0" Text="Pre-event buffer" TextColor="White" FontSize="15" />
+                    <Label Grid.Column="1" Text="{Binding PreEventBufferLabel}" TextColor="#00BFFF" FontSize="15" />
+                </Grid>
+                <Slider
+                    Minimum="{x:Static vm:SettingsViewModel.PreBufferMin}"
+                    Maximum="{x:Static vm:SettingsViewModel.PreBufferMax}"
+                    Value="{Binding PreEventBufferSeconds}"
+                    MinimumTrackColor="#00BFFF"
+                    MaximumTrackColor="#555555" />
+                <Label Text="How many seconds to keep in the rolling buffer before a crash."
+                       TextColor="#888888" FontSize="11" />
+            </VerticalStackLayout>
+
+            <!-- Post-event recording -->
+            <VerticalStackLayout Spacing="4">
+                <Grid ColumnDefinitions="*, Auto">
+                    <Label Grid.Column="0" Text="Post-event recording" TextColor="White" FontSize="15" />
+                    <Label Grid.Column="1" Text="{Binding PostEventRecordingLabel}" TextColor="#00BFFF" FontSize="15" />
+                </Grid>
+                <Slider
+                    Minimum="{x:Static vm:SettingsViewModel.PostBufferMin}"
+                    Maximum="{x:Static vm:SettingsViewModel.PostBufferMax}"
+                    Value="{Binding PostEventRecordingSeconds}"
+                    MinimumTrackColor="#00BFFF"
+                    MaximumTrackColor="#555555" />
+                <Label Text="How many seconds to record after a crash is detected."
+                       TextColor="#888888" FontSize="11" />
+            </VerticalStackLayout>
+
+            <!-- ── Crash detection ─────────────────────────────────────── -->
+            <Label Text="Crash Detection"
+                   TextColor="#AAAAAA"
+                   FontSize="12"
+                   FontAttributes="Bold"
+                   Margin="0,8,0,0" />
+
+            <!-- Crash acceleration threshold -->
+            <VerticalStackLayout Spacing="4">
+                <Grid ColumnDefinitions="*, Auto">
+                    <Label Grid.Column="0" Text="Impact threshold" TextColor="White" FontSize="15" />
+                    <Label Grid.Column="1" Text="{Binding CrashThresholdLabel}" TextColor="#FF6B35" FontSize="15" />
+                </Grid>
+                <Slider
+                    Minimum="{x:Static vm:SettingsViewModel.CrashThresholdMin}"
+                    Maximum="{x:Static vm:SettingsViewModel.CrashThresholdMax}"
+                    Value="{Binding CrashAccelerationThreshold}"
+                    MinimumTrackColor="#FF6B35"
+                    MaximumTrackColor="#555555" />
+                <Label Text="Minimum acceleration (m/s²) to classify as a crash. Higher = less sensitive."
+                       TextColor="#888888" FontSize="11" />
+            </VerticalStackLayout>
+
+            <!-- Crash duration threshold -->
+            <VerticalStackLayout Spacing="4">
+                <Grid ColumnDefinitions="*, Auto">
+                    <Label Grid.Column="0" Text="Impact duration" TextColor="White" FontSize="15" />
+                    <Label Grid.Column="1" Text="{Binding CrashDurationLabel}" TextColor="#FF6B35" FontSize="15" />
+                </Grid>
+                <Slider
+                    Minimum="{x:Static vm:SettingsViewModel.CrashDurationMin}"
+                    Maximum="{x:Static vm:SettingsViewModel.CrashDurationMax}"
+                    Value="{Binding CrashDurationThresholdMs}"
+                    MinimumTrackColor="#FF6B35"
+                    MaximumTrackColor="#555555" />
+                <Label Text="How long (ms) the acceleration must exceed the threshold to trigger a save."
+                       TextColor="#888888" FontSize="11" />
+            </VerticalStackLayout>
+
+            <!-- ── Dashboard removal detection ────────────────────────── -->
+            <Label Text="Dashboard Removal Detection"
+                   TextColor="#AAAAAA"
+                   FontSize="12"
+                   FontAttributes="Bold"
+                   Margin="0,8,0,0" />
+
+            <!-- Removal acceleration threshold -->
+            <VerticalStackLayout Spacing="4">
+                <Grid ColumnDefinitions="*, Auto">
+                    <Label Grid.Column="0" Text="Removal threshold" TextColor="White" FontSize="15" />
+                    <Label Grid.Column="1" Text="{Binding RemovalThresholdLabel}" TextColor="#FFD700" FontSize="15" />
+                </Grid>
+                <Slider
+                    Minimum="{x:Static vm:SettingsViewModel.RemovalThresholdMin}"
+                    Maximum="{x:Static vm:SettingsViewModel.RemovalThresholdMax}"
+                    Value="{Binding RemovalAccelerationThreshold}"
+                    MinimumTrackColor="#FFD700"
+                    MaximumTrackColor="#555555" />
+                <Label Text="Minimum sustained acceleration (m/s²) to detect dashboard removal."
+                       TextColor="#888888" FontSize="11" />
+            </VerticalStackLayout>
+
+            <!-- Removal duration threshold -->
+            <VerticalStackLayout Spacing="4">
+                <Grid ColumnDefinitions="*, Auto">
+                    <Label Grid.Column="0" Text="Removal duration" TextColor="White" FontSize="15" />
+                    <Label Grid.Column="1" Text="{Binding RemovalDurationLabel}" TextColor="#FFD700" FontSize="15" />
+                </Grid>
+                <Slider
+                    Minimum="{x:Static vm:SettingsViewModel.RemovalDurationMin}"
+                    Maximum="{x:Static vm:SettingsViewModel.RemovalDurationMax}"
+                    Value="{Binding RemovalDurationThresholdMs}"
+                    MinimumTrackColor="#FFD700"
+                    MaximumTrackColor="#555555" />
+                <Label Text="How long (ms) the device must sustain movement to trigger a removal pause."
+                       TextColor="#888888" FontSize="11" />
+            </VerticalStackLayout>
+
+            <!-- ── Save folder ─────────────────────────────────────────── -->
+            <Label Text="Storage"
+                   TextColor="#AAAAAA"
+                   FontSize="12"
+                   FontAttributes="Bold"
+                   Margin="0,8,0,0" />
+
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Save folder" TextColor="White" FontSize="15" />
+                <Entry
+                    Text="{Binding SaveFolder}"
+                    TextColor="White"
+                    BackgroundColor="#2A2A2A"
+                    PlaceholderColor="#888888"
+                    Placeholder="Path to save crash clips" />
+            </VerticalStackLayout>
+
+            <!-- ── Action buttons ──────────────────────────────────────── -->
+            <Grid ColumnDefinitions="*, 12, *" Margin="0,16,0,0">
+                <Button
+                    Grid.Column="0"
+                    Text="Reset Defaults"
+                    Command="{Binding ResetDefaultsCommand}"
+                    BackgroundColor="#444444"
+                    TextColor="White"
+                    CornerRadius="8"
+                    HeightRequest="48" />
+                <Button
+                    Grid.Column="2"
+                    Text="Save Settings"
+                    Command="{Binding SaveSettingsCommand}"
+                    BackgroundColor="#00BFFF"
+                    TextColor="Black"
+                    FontAttributes="Bold"
+                    CornerRadius="8"
+                    HeightRequest="48" />
+            </Grid>
+
+            <!-- Save status message -->
+            <Label
+                Text="{Binding SaveStatusMessage}"
+                TextColor="#00FF88"
+                FontSize="14"
+                HorizontalOptions="Center"
+                IsVisible="{Binding SaveStatusMessage, Converter={StaticResource StringNotEmptyConverter}}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
