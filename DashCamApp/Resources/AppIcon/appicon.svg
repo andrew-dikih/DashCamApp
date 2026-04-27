@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456 456">
+  <!-- Dark background circle -->
+  <circle cx="228" cy="228" r="228" fill="#1A1A1A"/>
+  <!-- Camera lens outer ring -->
+  <circle cx="228" cy="220" r="100" fill="none" stroke="#00BFFF" stroke-width="12"/>
+  <!-- Camera lens inner -->
+  <circle cx="228" cy="220" r="64" fill="#00BFFF" opacity="0.3"/>
+  <!-- Camera lens pupil -->
+  <circle cx="228" cy="220" r="30" fill="#00BFFF"/>
+  <!-- Recording dot -->
+  <circle cx="228" cy="350" r="22" fill="#FF0000"/>
+  <!-- Camera body top notch -->
+  <rect x="168" y="148" width="120" height="16" rx="8" fill="#00BFFF"/>
+</svg>

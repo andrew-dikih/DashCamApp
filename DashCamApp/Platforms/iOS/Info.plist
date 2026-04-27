@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- App basics -->
+    <key>CFBundleName</key>
+    <string>DashCam</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.dashcamapp.app</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>LSRequiresIPhoneOS</key>
+    <true/>
+
+    <!-- ── Privacy usage descriptions ─────────────────────────────────────── -->
+    <key>NSCameraUsageDescription</key>
+    <string>DashCam needs camera access to record video while your phone is mounted on your dashboard.</string>
+
+    <key>NSMicrophoneUsageDescription</key>
+    <string>DashCam records audio alongside video to capture the full context of any incident.</string>
+
+    <key>NSMotionUsageDescription</key>
+    <string>DashCam uses the motion sensors to detect crashes and to pause recording when you remove your phone from the dashboard.</string>
+
+    <!-- ── Background modes ────────────────────────────────────────────────── -->
+    <!--
+        audio          – keeps the audio session alive so recording continues
+                         even when the user switches to another app.
+        location       – not used here but kept for completeness if GPS is added.
+        processing     – allows background processing tasks (e.g. file muxing).
+    -->
+    <key>UIBackgroundModes</key>
+    <array>
+        <string>audio</string>
+        <string>processing</string>
+    </array>
+
+    <!-- Registered background task identifiers (BGTaskScheduler) -->
+    <key>BGTaskSchedulerPermittedIdentifiers</key>
+    <array>
+        <string>com.dashcamapp.app.saveclip</string>
+    </array>
+
+    <!-- ── Orientations ────────────────────────────────────────────────────── -->
+    <key>UISupportedInterfaceOrientations</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+        <string>UIInterfaceOrientationLandscapeLeft</string>
+        <string>UIInterfaceOrientationLandscapeRight</string>
+    </array>
+
+    <!-- Keep screen on (controlled via UIApplication.idleTimerDisabled = true in code) -->
+    <key>UIApplicationSupportsIndirectInputEvents</key>
+    <true/>
+</dict>
+</plist>
